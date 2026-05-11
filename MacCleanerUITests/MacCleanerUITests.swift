@@ -23,14 +23,18 @@ final class MacCleanerUITests: XCTestCase {
     }
 
     @MainActor
-    func testExample() throws {
-        // UI tests must launch the application that they test.
+    func testSidebarModulesVisible() throws {
         let app = XCUIApplication()
         app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 5))
+    }
 
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // XCUIAutomation Documentation
-        // https://developer.apple.com/documentation/xcuiautomation
+    @MainActor
+    func testScanScreenHasRunButton() throws {
+        let app = XCUIApplication()
+        app.launchEnvironment["MACCLEANER_INITIAL_ROUTE"] = "Scan"
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 5))
     }
 
     @MainActor

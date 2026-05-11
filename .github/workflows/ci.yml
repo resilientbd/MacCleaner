@@ -1,0 +1,21 @@
+name: macOS CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select latest Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+
+      - name: Validate build, tests, and coverage
+        run: |
+          chmod +x Scripts/validate.sh
+          MIN_COVERAGE_PERCENT=80 Scripts/validate.sh

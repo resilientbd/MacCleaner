@@ -9,11 +9,10 @@ import Testing
 @testable import MacCleaner
 
 struct MacCleanerTests {
-
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
-        // Swift Testing Documentation
-        // https://developer.apple.com/documentation/testing
+    @Test func safetyPolicyBlocksSystemPaths() async throws {
+        let policy = SafetyPolicy()
+        #expect(policy.canDelete(path: "/System/Library/Test") == false)
+        #expect(policy.canDelete(path: "/usr/local/bin/tool") == false)
+        #expect(policy.canDelete(path: "/Users/demo/Library/Caches/sample.cache") == true)
     }
-
 }
